@@ -146,9 +146,3 @@ Hai bản PilotNet có thêm `gradcam.png`. Mỗi hàng có ảnh gốc sau cắ
 | corr | Pearson gần 1 thể hiện đồng biến tuyến tính mạnh. Dự đoán vẫn có thể lệch biên độ, nên xem cùng MAE. |
 
 `NaN` chỉ một phép đo không xác định, chẳng hạn nhóm rỗng, mẫu số bằng 0 hoặc chuỗi hằng khi tính tương quan.
-
-## 7. Ba câu vấn đáp
-
-- **Chứng minh kết quả tốt nhất thế nào?** Chốt trước cách chia và tiêu chí Val MSE. Trong bảng `main`, chọn cấu hình có `best_val_loss` nhỏ nhất theo từng `run_id`. Chỉ sau đó đọc Test riêng hai đường, đối chiếu RMSE, MAE khi rẽ, skill score, đường học và ảnh lỗi. Dù chương trình lưu Test mỗi lần, không dùng Test để chỉnh tham số. Chỉ kết luận trong phạm vi cấu hình đã thử ở seed 42. Zero-shot dùng tập Test khác nên báo cáo riêng.
-- **Thiếu một lớp thì sao?** Bỏ Conv cuối của PilotNet sẽ để lại 64×3×20 = 3.840 đặc trưng. FC đầu đòi 1.152 nên phép nhân ma trận lỗi. Bỏ một activation có thể vẫn chạy vì kích thước giữ nguyên, nhưng làm giảm số phép biến đổi phi tuyến. Bỏ BatchNorm có thể thay đổi độ ổn định khi học.
-- **Ba cách ngắt kết nối lớp trong PyTorch là gì?** (1) Bỏ qua lời gọi lớp trong `forward`. (2) Thay lớp bằng `nn.Identity()`. Cả hai cần bảo đảm kích thước phù hợp với lớp kế tiếp. (3) Dùng `x = x.detach()` tại ranh giới để giữ giá trị truyền xuôi và chặn gradient về phần trước trên nhánh đó. Đặt `requires_grad_(False)` cho tham số chỉ đóng băng trọng số, gradient với đầu vào vẫn có thể đi qua.
