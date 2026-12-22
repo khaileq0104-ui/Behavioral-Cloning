@@ -1,0 +1,12 @@
+torch>=2.3
+torchvision>=0.18
+numpy
+pandas
+opencv-python
+scikit-learn
+matplotlib
+seaborn
+# Thư viện pytorch-grad-cam có tên gói trên PyPI là grad-cam.
+grad-cam>=1.5.0
+pillow
+tqdm

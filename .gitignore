@@ -1,0 +1,69 @@
+# Dataset và file nén dữ liệu
+data/
+dt.zip
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Kết quả huấn luyện (chỉ giữ lại file tổng hợp summary.csv)
+outputs/*
+!outputs/summary.csv
+
+# Checkpoint và trọng số mô hình
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.onnx
+*.safetensors
+
+# Python cache và Jupyter checkpoints
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Môi trường ảo và thư viện cài đặt cục bộ
+.venv/
+venv/
+env/
+ENV/
+.conda/
+*.egg-info/
+dist/
+build/
+pip-wheel-metadata/
+
+# File tạm, log và hệ điều hành
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Biến môi trường, API key, token, mật khẩu và thông tin nhạy cảm
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets.*
+credentials.*
+*token*
+*password*
+id_rsa*
